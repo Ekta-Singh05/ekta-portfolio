@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekta Singh — Data & Business Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#E9EDF6;
+    --ink-60:#98A3BE;
+    --paper:#0C1220;
+    --paper-raised:#141D30;
+    --brass:#D6A85F;
+    --verified:#5CBE8C;
+    --flag:#DB7E6B;
+    --line:rgba(255,255,255,0.10);
+    --footer-bg:#080C16;
+    --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 20px 44px rgba(0,0,0,0.45);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(12,18,32,0.82);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .nav-mark{
+    font-family:'Fraunces', serif; font-weight:600; font-size:19px;
+  }
+  .nav-links{display:flex; gap:28px; font-size:14px; font-weight:500;}
+  .nav-links a{text-decoration:none; color:var(--ink-60); transition:color .15s;}
+  .nav-links a:hover{color:var(--ink);}
+  @media (max-width:640px){ .nav-links{gap:16px; font-size:13px;} }
+
+  /* HERO */
+  .hero{padding:88px 0 72px;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+  }
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--brass); font-weight:600;
+    display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--brass);}
+  .hero h1{
+    font-size:clamp(32px,4.4vw,50px); line-height:1.12; margin-bottom:20px;
+  }
+  .hero h1 em{font-style:italic; color:var(--brass);}
+  .hero p.lede{
+    font-size:17px; color:var(--ink-60); max-width:46ch; margin-bottom:32px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px; border-radius:3px; font-size:14px; font-weight:600;
+    text-decoration:none; border:1px solid transparent; transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary{background:var(--ink); color:var(--paper);}
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:var(--shadow);}
+  .btn-ghost{border-color:var(--line); color:var(--ink); background:transparent;}
+  .btn-ghost:hover{border-color:var(--ink);}
+  .contact-strip{
+    display:flex; flex-wrap:wrap; gap:18px; font-family:'IBM Plex Mono', monospace;
+    font-size:13px; color:var(--ink-60);
+  }
+  .contact-strip a{text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px;}
+  .contact-strip a:hover{border-color:var(--brass); color:var(--ink);}
+
+  /* LEDGER WIDGET */
+  .ledger{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:6px;
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  .ledger-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 18px; border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.08em;
+    color:var(--ink-60); text-transform:uppercase;
+  }
+  .ledger-head .dots{display:flex; gap:6px;}
+  .ledger-head .dots span{width:7px; height:7px; border-radius:50%; background:var(--line);}
+  .ledger-body{padding:6px 0;}
+  .ledger-row{
+    display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px;
+    padding:11px 18px; font-family:'IBM Plex Mono', monospace; font-size:13px;
+    border-bottom:1px dashed var(--line);
+  }
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-row .param{color:var(--ink); font-weight:500;}
+  .ledger-row .param .id{color:var(--ink-60); font-weight:400;}
+  .status{
+    font-size:11px; font-weight:600; letter-spacing:.05em; padding:3px 9px;
+    border-radius:999px; white-space:nowrap; transition:background .3s, color .3s;
+    background:rgba(255,255,255,0.08); color:var(--ink-60);
+  }
+  .status.match{background:rgba(92,190,140,0.18); color:var(--verified);}
+  .ledger-foot{
+    padding:12px 18px; border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-60);
+    display:flex; justify-content:space-between;
+  }
+  .ledger-foot b{color:var(--verified); font-weight:600;}
+
+  /* SECTION SCAFFOLD */
+  section{padding:76px 0;}
+  .section-head{margin-bottom:40px; max-width:60ch;}
+  .section-num{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--brass);
+    font-weight:600; letter-spacing:.1em; margin-bottom:10px; display:block;
+  }
+  section h2{font-size:clamp(24px,3vw,32px);}
+  .section-sub{color:var(--ink-60); font-size:15px; margin-top:10px;}
+  hr.rule{border:none; border-top:1px solid var(--line); margin:0;}
+
+  /* CASE FILES */
+  .files{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:760px){ .files{grid-template-columns:1fr;} }
+  .file-card{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:6px;
+    padding:26px 26px 24px; position:relative; transition:box-shadow .2s, transform .2s;
+  }
+  .file-card:hover{box-shadow:var(--shadow); transform:translateY(-2px);}
+  .file-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-60);
+    letter-spacing:.08em; display:flex; justify-content:space-between; margin-bottom:14px;
+  }
+  .file-tag .stamp{
+    color:var(--verified); border:1px solid rgba(92,190,140,0.4); border-radius:3px;
+    padding:2px 7px; font-weight:600;
+  }
+  .file-card h3{font-size:18px; margin-bottom:10px; line-height:1.3;}
+  .file-card p{font-size:14.5px; color:var(--ink-60); margin:0 0 14px;}
+  .file-metric{
+    display:flex; align-items:baseline; gap:8px; font-family:'IBM Plex Mono', monospace;
+    border-top:1px dashed var(--line); padding-top:12px;
+  }
+  .file-metric .num{font-size:22px; font-weight:600; color:var(--ink);}
+  .file-metric .label{font-size:12px; color:var(--ink-60);}
+
+  /* TOOLKIT */
+  .toolkit-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:760px){ .toolkit-grid{grid-template-columns:1fr;} }
+  .toolkit-col{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:6px; padding:26px;
+  }
+  .toolkit-col h3{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--ink-60); font-weight:600; margin-bottom:16px;
+  }
+  .toolkit-list{list-style:none; margin:0; padding:0;}
+  .toolkit-list li{
+    display:flex; align-items:center; gap:10px; padding:8px 0; font-size:14.5px;
+    border-bottom:1px solid var(--line);
+  }
+  .toolkit-list li:last-child{border-bottom:none;}
+  .tick{width:16px; height:16px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px;}
+  .tick.done{background:rgba(92,190,140,0.18); color:var(--verified);}
+  .tick.progress{background:rgba(214,168,95,0.18); color:var(--brass);}
+  .toolkit-list .note{margin-left:auto; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-60);}
+
+  /* RECREATED EXAMPLE */
+  .disclaimer{
+    font-size:13px; color:var(--ink-60); background:rgba(214,168,95,0.10);
+    border:1px solid rgba(214,168,95,0.35); border-radius:4px; padding:12px 16px; margin-bottom:22px;
+  }
+  .example-table{
+    width:100%; border-collapse:collapse; background:var(--paper-raised);
+    border:1px solid var(--line); border-radius:6px; overflow:hidden; font-size:13.5px;
+  }
+  .example-table thead th{
+    text-align:left; font-family:'IBM Plex Mono', monospace; font-size:11px;
+    text-transform:uppercase; letter-spacing:.06em; color:var(--ink-60); font-weight:600;
+    padding:12px 16px; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.04);
+  }
+  .example-table td{padding:11px 16px; border-bottom:1px solid var(--line); font-family:'IBM Plex Mono', monospace;}
+  .example-table tr:last-child td{border-bottom:none;}
+  .flagcell{color:var(--flag); font-weight:600;}
+  .matchcell{color:var(--verified); font-weight:600;}
+
+  /* EDUCATION STRIP */
+  .cred-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:760px){ .cred-strip{grid-template-columns:1fr;} }
+  .cred{border-left:2px solid var(--brass); padding-left:16px;}
+  .cred .yr{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--brass); font-weight:600;}
+  .cred h4{font-family:'Fraunces', serif; font-size:16px; margin:4px 0 2px; font-weight:600;}
+  .cred p{font-size:13.5px; color:var(--ink-60); margin:0;}
+
+  /* FOOTER */
+  footer{
+    background:var(--footer-bg); color:var(--ink); padding:64px 0 40px; margin-top:20px;
+    border-top:1px solid var(--line);
+  }
+  footer h2{color:var(--ink); font-size:clamp(26px,3.4vw,36px); max-width:20ch;}
+  footer .foot-lede{color:var(--ink-60); max-width:48ch; margin-top:14px; font-size:15.5px;}
+  .foot-contact{display:flex; flex-wrap:wrap; gap:16px; margin-top:32px;}
+  .foot-contact a{
+    font-family:'IBM Plex Mono', monospace; font-size:13.5px; text-decoration:none;
+    color:var(--ink); border:1px solid rgba(233,237,246,0.18); border-radius:3px;
+    padding:11px 18px; transition:border-color .15s, background .15s;
+  }
+  .foot-contact a:hover{border-color:var(--brass); background:rgba(214,168,95,0.12);}
+  .foot-base{
+    margin-top:48px; padding-top:24px; border-top:1px solid rgba(233,237,246,0.12);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:12.5px; color:#6B7591; font-family:'IBM Plex Mono', monospace;
+  }
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">Ekta Singh</div>
+    <div class="nav-links">
+      <a href="#work">The Work</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#example">A Sample</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Data &amp; Business Analyst · 13+ Years</div>
+      <h1>I turn messy financial<br>data into systems <em>people<br>can trust.</em></h1>
+      <p class="lede">Thirteen years across TCS (Citibank US), Capgemini and CMC Ltd — daily surveillance of 70+ Bloomberg Terminal pages, and self-built Excel tools that cut manual quality checks by 90%. MSc in Business Analytics complete; now building toward SQL and agentic AI.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:osesd11@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ekta-singh-a6268424/" target="_blank" rel="noopener">View LinkedIn</a>
+      </div>
+      <div class="contact-strip">
+        <a href="mailto:osesd11@gmail.com">osesd11@gmail.com</a>
+        <a href="tel:+447748922647">+44 7748 922647</a>
+        <span>United Kingdom</span>
+      </div>
+    </div>
+
+    <div class="ledger" aria-hidden="true">
+      <div class="ledger-head">
+        <span>Cross-Verification Sheet</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <div class="ledger-body" id="ledgerBody"></div>
+      <div class="ledger-foot">
+        <span>400+ daily parameters</span>
+        <span><b>90%</b> automated</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">01 — Case Files</span>
+      <h2>Four problems I was never asked to solve, and fixed anyway.</h2>
+      <p class="section-sub">Every role, I mapped where the manual process broke, then built the tool that closed the gap. No two projects looked the same — the instinct was always the same.</p>
+    </div>
+
+    <div class="files">
+      <div class="file-card reveal">
+        <div class="file-tag"><span>TCS ION · 2019–2023</span><span class="stamp">Verified</span></div>
+        <h3>Multi-tab cross-verification tool</h3>
+        <p>Mapped every system parameter and dependency over several months, then built cross-sheet equality checks with TRUE/FALSE logic and colour-coded flags to catch mismatches automatically.</p>
+        <div class="file-metric"><span class="num">90%</span><span class="label">of quality checks across 400+ daily parameters automated</span></div>
+      </div>
+
+      <div class="file-card reveal">
+        <div class="file-tag"><span>Citibank (via TCS) · 2013–2017</span><span class="stamp">Verified</span></div>
+        <h3>VA sales reporting tool</h3>
+        <p>Built a two-tab Excel tool replicating the official VA portal layout on a locked tab, fed by a separate data-entry tab with red-flag conditional formatting to catch mismatches before submission.</p>
+        <div class="file-metric"><span class="num">5–7 hrs</span><span class="label">of manual effort saved per month</span></div>
+      </div>
+
+      <div class="file-card reveal">
+        <div class="file-tag"><span>CMC Ltd · 2010–2012</span><span class="stamp">Verified</span></div>
+        <h3>MESA Bloomberg surveillance</h3>
+        <p>Monitored and updated fixed income pricing and rate data daily, calling client counterparties directly whenever a contributor page missed its deadline, until confirmed data was in.</p>
+        <div class="file-metric"><span class="num">70+</span><span class="label">Bloomberg Terminal pages kept current, daily</span></div>
+      </div>
+
+      <div class="file-card reveal">
+        <div class="file-tag"><span>Citibank (via TCS) · 2017–2019</span><span class="stamp">Verified</span></div>
+        <h3>Case-note standardisation template</h3>
+        <p>Built a simple Excel template to structure and pre-populate ACDV case notes consistently, cutting write-up errors — later adopted voluntarily by several teammates.</p>
+        <div class="file-metric"><span class="num">80 sec</span><span class="label">saved per file, across 50–55 disputes a day</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">02 — Toolkit</span>
+      <h2>What's in the belt, and what I'm building next.</h2>
+      <p class="section-sub">I'd rather show you exactly where I am than round up. Here's the honest split.</p>
+    </div>
+
+    <div class="toolkit-grid">
+      <div class="toolkit-col reveal">
+        <h3>In the belt</h3>
+        <ul class="toolkit-list">
+          <li><span class="tick done">✓</span> Microsoft Excel — pivot tables, VLOOKUP, cross-sheet validation, conditional logic <span class="note">advanced</span></li>
+          <li><span class="tick done">✓</span> Bloomberg Terminal <span class="note">daily use, first role</span></li>
+          <li><span class="tick done">✓</span> Tableau <span class="note">working knowledge</span></li>
+          <li><span class="tick done">✓</span> Power BI <span class="note">exposure</span></li>
+          <li><span class="tick done">✓</span> Power Automate <span class="note">exposure</span></li>
+          <li><span class="tick done">✓</span> SharePoint <span class="note">exposure</span></li>
+        </ul>
+      </div>
+      <div class="toolkit-col reveal">
+        <h3>Currently building</h3>
+        <ul class="toolkit-list">
+          <li><span class="tick progress">→</span> SQL <span class="note">self-directed, in progress</span></li>
+          <li><span class="tick progress">→</span> Agentic AI <span class="note">Interview Kickstart, in progress</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="example">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">03 — A Recreated Sample</span>
+      <h2>What the cross-verification logic actually looks like.</h2>
+      <p class="section-sub">My past projects lived inside client systems with data access wiped on rotation, so nothing survived to screenshot. Below is a recreation with invented figures, built to show the same logic.</p>
+    </div>
+    <div class="disclaimer reveal">Illustrative only — parameter IDs and figures below are fictional, not client data.</div>
+    <table class="example-table reveal">
+      <thead>
+        <tr><th>Parameter ID</th><th>Source A</th><th>Source B</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>PRM-0182</td><td>104.532</td><td>104.532</td><td class="matchcell">TRUE — matched</td></tr>
+        <tr><td>PRM-0183</td><td>98.110</td><td>98.114</td><td class="flagcell">FALSE — flagged</td></tr>
+        <tr><td>PRM-0184</td><td>221.900</td><td>221.900</td><td class="matchcell">TRUE — matched</td></tr>
+        <tr><td>PRM-0185</td><td>17.045</td><td>17.045</td><td class="matchcell">TRUE — matched</td></tr>
+        <tr><td>PRM-0186</td><td>63.271</td><td>63.209</td><td class="flagcell">FALSE — flagged</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">04 — Credentials</span>
+      <h2>Education &amp; training</h2>
+    </div>
+    <div class="cred-strip">
+      <div class="cred reveal">
+        <div class="yr">2023–2024</div>
+        <h4>MSc Business Analytics</h4>
+        <p>University of Exeter Business School, UK</p>
+      </div>
+      <div class="cred reveal">
+        <div class="yr">2007–2010</div>
+        <h4>BCom, Banking &amp; Insurance</h4>
+        <p>V.P. Varde College, Mumbai University</p>
+      </div>
+      <div class="cred reveal">
+        <div class="yr">Certifications</div>
+        <h4>Deloitte Australia · TCS</h4>
+        <p>Data Analytics Job Simulation, Heath Marshall Training, FDL Trainer</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk about what you're trying to fix.</h2>
+    <p class="foot-lede">Open to Data &amp; Business Analyst roles across financial services and beyond. Happy to walk through any of the tools above in more detail.</p>
+    <div class="foot-contact">
+      <a href="mailto:osesd11@gmail.com">osesd11@gmail.com</a>
+      <a href="tel:+447748922647">+44 7748 922647</a>
+      <a href="https://www.linkedin.com/in/ekta-singh-a6268424/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="foot-base">
+      <span>Ekta Singh — Data &amp; Business Analyst</span>
+      <span>United Kingdom</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Verification ledger animation
+  const params = ["PRM-0182","PRM-0183","PRM-0184","PRM-0185","PRM-0186","PRM-0187"];
+  const body = document.getElementById('ledgerBody');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function buildRows(){
+    body.innerHTML = "";
+    params.forEach((p, i) => {
+      const row = document.createElement('div');
+      row.className = 'ledger-row';
+      row.innerHTML = `<span class="param"><span class="id">${p}</span></span><span class="status" data-i="${i}">CHECKING…</span>`;
+      body.appendChild(row);
+    });
+  }
+  buildRows();
+
+  function runCycle(){
+    const rows = body.querySelectorAll('.status');
+    rows.forEach(r => { r.textContent = 'CHECKING…'; r.classList.remove('match'); });
+    rows.forEach((r, i) => {
+      setTimeout(() => {
+        r.textContent = '✓ MATCHED';
+        r.classList.add('match');
+      }, 450 + i * 380);
+    });
+  }
+
+  if(!prefersReduced){
+    runCycle();
+    setInterval(runCycle, 4600);
+  } else {
+    body.querySelectorAll('.status').forEach(r => { r.textContent = '✓ MATCHED'; r.classList.add('match'); });
+  }
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
